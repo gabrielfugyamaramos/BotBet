@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#07111f" />
+  <title>Robô VIP — GitHub Pages</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="apple-touch-icon" href="assets/icon.svg" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">Robô VIP • GitHub Pages</p>
+        <h1>Entradas Online</h1>
+        <p class="subtitle">Sinais direto no site, sem Telegram e sem servidor externo.</p>
+      </div>
+      <button id="installBtn" class="ghost-btn">Instalar</button>
+    </header>
+
+    <main>
+      <section id="feed" class="page active">
+        <article class="hero">
+          <div>
+            <span class="pill green">PAINEL DE ENTRADAS</span>
+            <h2>Entradas no próprio site</h2>
+            <p>O GitHub Actions analisa os padrões e atualiza o arquivo <code>data/signals.json</code>. O site lê esse arquivo e exibe os sinais em tempo quase real.</p>
+            <div class="hero-actions">
+              <button id="refreshBtn" class="primary-btn">Atualizar entradas</button>
+              <button id="toggleAutoBtn" class="secondary-btn">Auto: ligado</button>
+            </div>
+          </div>
+          <div class="preview-card">
+            <div class="mini-signal">
+              <strong>[VIP] Robô Easy Futebol Virtual</strong>
+              <span>EUROCOPA</span>
+              <b>41 44 47</b>
+              <em>OVER 1.5 GOLS</em>
+              <small>✅✅✅✅✅</small>
+            </div>
+          </div>
+        </article>
+
+        <div class="stats-row">
+          <article class="stat-card"><span>Sinais carregados</span><strong id="signalsCount">0</strong></article>
+          <article class="stat-card"><span>Atualizado</span><strong id="updatedAt">--:--</strong></article>
+          <article class="stat-card"><span>Fonte</span><strong>GitHub</strong></article>
+        </div>
+
+        <article class="warning-card">
+          <strong>Como funciona no GitHub</strong>
+          <p>O GitHub Pages mostra o site. O GitHub Actions roda o robô em agenda e grava novos sinais em JSON. Não há Node.js, Render ou servidor externo.</p>
+        </article>
+
+        <div class="section-title">
+          <h2>Últimas entradas</h2>
+          <button id="clearSeenBtn" class="ghost-btn">Resetar vistos</button>
+        </div>
+        <div id="signalsList"></div>
+      </section>
+
+      <section id="local" class="page">
+        <article class="card">
+          <h2>Gerar entrada local</h2>
+          <p class="muted">Este modo roda só no navegador. Serve para testar antes do GitHub Actions publicar novos sinais.</p>
+          <div class="split">
+            <label>Liga
+              <select id="localLeague">
+                <option>Eurocopa</option>
+                <option>Copa do Mundo</option>
+                <option>Sul-Americana</option>
+                <option>Premiership</option>
+                <option>Express Cup</option>
+              </select>
+            </label>
+            <label>Mercado
+              <select id="localMarket">
+                <option value="over15">OVER 1.5 GOLS</option>
+                <option value="over25">OVER 2.5 GOLS</option>
+                <option value="under35">UNDER 3.5 GOLS</option>
+                <option value="bttsYes">AMBAS MARCAM SIM</option>
+                <option value="bttsNo">AMBAS MARCAM NÃO</option>
+                <option value="draw">EMPATE</option>
+              </select>
+            </label>
+          </div>
+          <button id="generateLocalBtn" class="primary-btn full">Gerar sinal de teste</button>
+        </article>
+
+        <article class="card">
+          <h2>Editar padrões no GitHub</h2>
+          <p class="muted">Para mudar os robôs automáticos, edite este arquivo no repositório:</p>
+          <code>config/watchers.json</code>
+          <p class="muted">Para atualizar a base de resultados manualmente, edite:</p>
+          <code>data/scores.csv</code>
+        </article>
+      </section>
+
+      <section id="setup" class="page">
+        <article class="card">
+          <h2>Configurar no GitHub Pages</h2>
+          <ol class="steps">
+            <li>Crie um repositório no GitHub.</li>
+            <li>Suba todos os arquivos desta pasta na raiz do repositório.</li>
+            <li>Vá em <strong>Settings → Pages</strong>.</li>
+            <li>Em <strong>Build and deployment</strong>, selecione <strong>Deploy from a branch</strong>.</li>
+            <li>Escolha <strong>main</strong> e pasta <strong>/root</strong>.</li>
+            <li>Vá em <strong>Actions</strong> e habilite os workflows.</li>
+            <li>Rode manualmente o workflow <strong>Gerar sinais do robô</strong>.</li>
+          </ol>
+        </article>
+
+        <article class="card">
+          <h2>Permissão para o robô gravar sinais</h2>
+          <p class="muted">No repositório, entre em:</p>
+          <code>Settings → Actions → General → Workflow permissions</code>
+          <p class="muted">Marque:</p>
+          <code>Read and write permissions</code>
+        </article>
+
+        <article class="card">
+          <h2>Instalar no iPhone</h2>
+          <ol class="steps">
+            <li>Abra o link do GitHub Pages no Safari.</li>
+            <li>Toque em Compartilhar.</li>
+            <li>Toque em <strong>Adicionar à Tela de Início</strong>.</li>
+          </ol>
+        </article>
+      </section>
+    </main>
+
+    <nav class="bottom-nav">
+      <button data-page="feed" class="nav-btn active">Entradas</button>
+      <button data-page="local" class="nav-btn">Teste</button>
+      <button data-page="setup" class="nav-btn">GitHub</button>
+    </nav>
+  </div>
+
+  <div id="overlay" class="overlay" hidden>
+    <div class="overlay-card">
+      <div class="overlay-head">
+        <span class="pill green">NOVA ENTRADA</span>
+        <button id="closeOverlayBtn" class="ghost-btn">Fechar</button>
+      </div>
+      <div id="overlayContent"></div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+  <script src="app.js"></script>
+</body>
+</html>
